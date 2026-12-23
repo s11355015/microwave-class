@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>單元二：安全使用與容器快篩｜微波爐小教室</title>
+
+  <!-- 非阻塞字型載入：Chiron GoRound TC + Noto Sans TC -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@500;700;900&family=Noto+Sans+TC:wght@400;500;700&display=swap"
+    rel="stylesheet"
+    media="print"
+    onload="this.media='all'"
+  />
+  <noscript>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@500;700;900&family=Noto+Sans+TC:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+  </noscript>
+
+  <!-- 共用樣式 ＋ 單元二專屬樣式 -->
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="css/unit2.css" />
+</head>
+<body>
+  <!-- 頂部加熱進度條 -->
+  <div id="scrollProgress"></div>
+
+  <!-- 頂部固定導覽列 -->
+  <nav class="site-nav" aria-label="主導覽列">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">🔥 <span>微波爐小教室</span></a>
+      <div class="nav-links">
+        <a href="index.html" class="nav-link">首頁</a>
+        <a href="pretest.html" class="nav-link">課前暖身</a>
+        <a href="unit1.html" class="nav-link">單元一</a>
+        <a href="unit2.html" class="nav-link active">單元二</a>
+        <a href="unit3.html" class="nav-link">單元三</a>
+        <a href="quiz.html" class="nav-link">總測驗</a>
+      </div>
+      <button id="soundToggleBtn" class="sound-toggle" type="button">🔇 音效關</button>
+    </div>
+  </nav>
+
+  <main class="container">
+    <!-- 1. 單元二標題 -->
+    <section class="hero reveal">
+      <span class="badge">UNIT 02｜安全使用</span>
+      <h1>破解輻射迷思、危險禁忌與突沸預防</h1>
+      <p>
+        站在微波爐前面會不會照到輻射致癌？哪些日常生活常見物品放進去會起火或爆開？<br />
+        先看下方教學影片與簡報，接著進入<strong>限時 30 秒《瘋狂微波爐：極限爆破接接樂》</strong>，專接日常危險物累積連擊高分！
+      </p>
+    </section>
+
+    <!-- 2. 教學影片與互動簡報 -->
+    <section class="media-section reveal">
+      <h2 class="section-title"><span class="tag">WATCH &amp; READ</span> 單元二教學影片與簡報</h2>
+      <div class="microwave-frame">
+        <div class="video-box">
+          <button type="button" class="yt-cover" onclick="loadVideo(this)">▶ 點擊播放單元二教學影片</button>
+        </div>
+        <div class="microwave-panel">
+          <div class="led-display">SAFE</div>
+          <div class="dial"></div>
+          <div class="panel-note">UNIT 02<br />安全守則</div>
+        </div>
+      </div>
+
+      <div class="slides-card" id="canvaCard2">
+        <div class="lazy-cover" onclick="loadCanvaSlides2()">
+          <div class="cover-icon">🛡️</div>
+          <div class="cover-title">單元二簡報：安全使用微波爐</div>
+          <div class="cover-desc">
+            包含微波輻射迷思破解、突沸與蒸氣爆裂禁忌、容器三要素判讀，以及起火緊急處理步驟。點擊即可展開翻閱！
+          </div>
+          <button type="button" class="load-slide-btn">📖 點擊展開簡報</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. 核心原理知識卡 -->
+    <section class="concept-section reveal">
+      <h2 class="section-title"><span class="tag">KEY POINTS</span> 3 分鐘抓重點：迷思破解與安全紅線</h2>
+      <div class="concept-grid">
+        <div class="concept-card myth">
+          <h3>✅ 迷思破解：非游離輻射不致癌、不留下放射性</h3>
+          <p>微波屬於<strong>非游離輻射</strong>，能量不足以破壞 DNA，也不會殘留放射性在食物上，只是讓水分子運動生熱而已！</p>
+        </div>
+        <div class="concept-card">
+          <h3>🌋 危險 1：光滑杯子加熱純水易發生「突沸」</h3>
+          <p>光滑杯壁讓氣泡找不到「起點」，水超過 100°C 卻沒沸騰；一放湯匙或搖晃就瞬間噴出！加熱後<strong>至少靜置 30 秒再取出</strong>，也避免用太光滑的杯子。</p>
+        </div>
+        <div class="concept-card">
+          <h3>💥 危險 2：帶殼蛋與密閉食物會蒸氣爆裂</h3>
+          <p><strong>帶殼的蛋千萬不要微波</strong>（就算在蛋殼上戳洞，蛋黃裡的蒸氣還是可能爆開！）；香腸、馬鈴薯、荷包蛋的蛋黃則需先<strong>戳幾個洞</strong>讓蒸氣有出口。</p>
+        </div>
+        <div class="concept-card">
+          <h3>🔥 危險 3：不要空轉、起火時「千萬別開門」</h3>
+          <p>爐內沒放東西空轉會使微波反射損壞零件甚至冒火花；萬一爐內起火，<strong>門不要打開</strong>（開門空氣進去火會越燒越大），在安全情況下<strong>拔插頭、關電源、開窗通風</strong>。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. 《瘋狂微波爐：極限爆破接接樂》 -->
+    <section class="game-section reveal">
+      <h2 class="section-title"><span class="tag">GAME</span> 瘋狂微波爐：限時 30 秒極限爆破！</h2>
+      <div class="game-box" id="boomGameContainer">
+        <div class="lazy-cover" onclick="showBoomBriefing()">
+          <div class="cover-icon">💥</div>
+          <div class="cover-title">極限爆破實驗室｜限時 30 秒連擊挑戰</div>
+          <div class="cover-desc">
+            反常規安全測試！利用日常與超商常見物品，故意接住「會起火或爆開的東西」賺爆破分，閃開「安全餐具食物」！點擊先看物品規則圖鑑。
+          </div>
+          <button type="button" class="open-game-btn">📋 點擊查看遊戲規則與物品清單</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. 加熱前 3 秒安全快篩 -->
+    <section class="guide-section reveal">
+      <h2 class="section-title"><span class="tag">TOOL</span> 加熱前 3 秒安全快篩：現在這樣放安全嗎？</h2>
+      <div class="guide-box">
+        <div class="checker-panel">
+          <div class="checker-title">🔍 選一下你手邊的「食物」＋「容器」，立刻診斷能不能進微波爐：</div>
+          <div class="dropdown-row">
+            <div class="select-group">
+              <label for="selFood">1️⃣ 你要加熱哪種食物？</label>
+              <select id="selFood" onchange="evaluateSafetyCombo()">
+                <option value="bento">一般飯菜／家常便當</option>
+                <option value="oily">湯多、油多、糖多的料理（咖哩/濃湯）</option>
+                <option value="water">純水／黑咖啡／牛奶（液體飲品）</option>
+                <option value="shelled_egg">帶殼雞蛋（水煮蛋／茶葉蛋／生蛋）</option>
+                <option value="sealed_food">香腸／熱狗／馬鈴薯／荷包蛋</option>
+              </select>
+            </div>
+            <div class="select-group">
+              <label for="selContainer">2️⃣ 你打算用哪種容器裝？</label>
+              <select id="selContainer" onchange="evaluateSafetyCombo()">
+                <option value="glass_ceramic">耐熱玻璃 ／ 純白陶瓷碗盤（無金邊）</option>
+                <option value="pp5_ok">PP（5 號）或植物纖維餐盒（有寫可微波）</option>
+                <option value="pet1_ps6">1 號 PET 透明盒蓋 ／ 6 號 PS（含保麗龍）</option>
+                <option value="paper_pe">一般 PE 淋膜紙餐盒 ／ 紙杯</option>
+                <option value="metal">金屬餐具 ／ 鋁箔紙 ／ 有金銀邊裝飾碗</option>
+              </select>
+            </div>
+          </div>
+          <div id="comboVerdict" aria-live="polite"></div>
+        </div>
+
+        <div class="search-divider">
+          <div class="search-bar-wrap">
+            <input type="text" class="search-input" id="safetySearchInput" placeholder="🔎 輸入關鍵字直接查（例如：雞蛋、5號、保麗龍、鋁箔、香腸、2小時、空轉...）" oninput="renderSafetyCards()" />
+          </div>
+          <div class="safety-list" id="safetyList"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. 底部真實跳轉按鈕 -->
+    <footer class="page-nav-footer reveal">
+      <a href="unit1.html" class="next-page-btn secondary">← 返回單元一</a>
+      <a href="unit3.html" class="next-page-btn">前往單元三：美味實作 →</a>
+    </footer>
+  </main>
+
+  <!-- 共用腳本先載入，Tone.js 後載入避免 CDN 慢時卡住畫面 -->
+  <script src="app.js" defer></script>
+  <script src="js/unit2-game.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js" defer></script>
+</body>
+</html>
