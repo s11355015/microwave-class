@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>結業總測驗：微波達人畢業考｜微波爐小教室</title>
+
+  <!-- 非阻塞字型載入：Chiron GoRound TC + Noto Sans TC -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@500;700;900&family=Noto+Sans+TC:wght@400;500;700&display=swap"
+    rel="stylesheet"
+    media="print"
+    onload="this.media='all'"
+  />
+  <noscript>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@500;700;900&family=Noto+Sans+TC:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+  </noscript>
+
+  <!-- 共用樣式 -->
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- 結業總測驗專屬樣式（完整響應式） -->
+  <style>
+    h1, h2, h3, h4, .badge, .action-btn, .opt-btn, .cert-title, .cert-name-display {
+      font-family: "Chiron GoRound TC", "Noto Sans TC", sans-serif;
+      font-weight: 900;
+      letter-spacing: 0.03em;
+    }
+
+    .hero, .start-cover {
+      background: linear-gradient(135deg, #FFF3DC, #FFE4BD);
+    }
+
+    .hero, .quiz-box {
+      border: 3px solid var(--border-brown);
+      border-radius: 22px;
+      padding: 28px 24px;
+      box-shadow: var(--shadow-lg);
+      margin-bottom: 34px;
+    }
+
+    .hero { margin-top: 12px; }
+
+    .badge {
+      display: inline-block;
+      background-color: #6741D9;
+      color: #FFFDF9;
+      font-size: 14px;
+      padding: 4px 14px;
+      border-radius: 999px;
+      border: 2px solid var(--border-brown);
+      margin-bottom: 12px;
+    }
+
+    .hero h1 { font-size: clamp(24px, 4vw, 30px); margin-bottom: 10px; line-height: 1.35; }
+    .hero p { font-size: clamp(14.5px, 2vw, 16px); font-weight: 500; color: var(--text-sub); }
+
+    .section-title {
+      font-size: clamp(20px, 3vw, 23px);
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .tag {
+      background-color: var(--accent-yellow);
+      border: 2px solid var(--border-brown);
+      border-radius: 8px;
+      padding: 2px 10px;
+      font-size: 14px;
+    }
+
+    .quiz-box {
+      background-color: #FFF9EE;
+      overflow: hidden;
+    }
+
+    .start-cover, .quiz-hud, .question-card, .score-banner, .review-list-box {
+      border: 2.5px solid var(--border-brown);
+      border-radius: 16px;
+      padding: 18px;
+    }
+
+    .start-cover { text-align: center; }
+    .start-icon { font-size: 50px; margin-bottom: 6px; }
+    .start-cover h3 { font-size: clamp(19px, 3vw, 22px); margin-bottom: 8px; }
+    .start-cover p { color: var(--text-sub); max-width: 560px; margin: 0 auto 20px; font-size: 15px; }
+
+    .unit-pills-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+
+    .u-pill, .unit-tag-badge {
+      background-color: var(--card-bg);
+      border: 2px solid var(--border-brown);
+      border-radius: 999px;
+      padding: 3px 12px;
+      font-size: 13.5px;
+      font-weight: 700;
+    }
+
+    .quiz-hud, .question-card, .score-banner, .review-list-box {
+      background-color: var(--card-bg);
+      margin-bottom: 18px;
+    }
+
+    .hud-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      font-size: 14.5px;
+    }
+
+    .unit-tag-badge {
+      background-color: var(--soft-peach);
+      color: var(--accent-orange);
+    }
+
+    .progress-track {
+      height: 14px;
+      background-color: #F4E6CE;
+      border: 2px solid var(--border-brown);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background-color: #6741D9;
+      transition: width 0.3s ease;
+    }
+
+    .q-stage.slide-in {
+      animation: slideInRight 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .question-card {
+      box-shadow: 4px 4px 0 var(--border-brown);
+    }
+
+    .q-scenario {
+      font-size: clamp(16.5px, 2.5vw, 18.5px);
+      font-weight: 700;
+      line-height: 1.55;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+
+    .opt-btn {
+      width: 100%;
+      background-color: var(--card-bg);
+      border: 2.5px solid var(--border-brown);
+      border-radius: 14px;
+      padding: 14px 16px;
+      text-align: left;
+      font-size: clamp(14.5px, 2vw, 15.5px);
+      color: var(--text-main);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.12s ease, background-color 0.15s ease;
+    }
+
+    .opt-btn:hover:not(:disabled) {
+      background-color: #FFF3DC;
+      transform: translateY(-2px);
+    }
+
+    .opt-btn:active:not(:disabled) {
+      transform: scale(0.985);
+    }
+
+    .opt-btn.picked {
+      background-color: #E5DBFF;
+      border-color: #6741D9;
+    }
+
+    .opt-btn:disabled { cursor: default; }
+
+    .opt-letter {
+      background-color: var(--soft-beige);
+      border: 2px solid var(--border-brown);
+      border-radius: 8px;
+      width: 30px;
+      height: 30px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      flex-shrink: 0;
+    }
+
+    .opt-btn.picked .opt-letter {
+      background-color: #6741D9;
+      color: #FFFDF9;
+    }
+
+    .action-btn {
+      background-color: var(--accent-orange);
+      color: #FFFDF9;
+      border: 2.5px solid var(--border-brown);
+      border-radius: 12px;
+      padding: 13px 26px;
+      font-size: 16.5px;
+      cursor: pointer;
+      box-shadow: 4px 4px 0 var(--border-brown);
+      transition: transform 0.12s ease;
+    }
+
+    .action-btn:active { transform: scale(0.97); }
+    .purple { background-color: #6741D9; }
+
+    .result-wrap {
+      text-align: center;
+      animation: popIn 0.32s ease;
+    }
+
+    .score-big {
+      font-size: clamp(28px, 5vw, 36px);
+      font-weight: 900;
+      color: var(--accent-orange);
+      line-height: 1.3;
+      margin: 6px 0;
+    }
+
+    .name-input-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin: 16px auto 0;
+      max-width: 520px;
+    }
+
+    .name-input-bar input {
+      flex: 1;
+      min-width: 200px;
+      width: 100%;
+      padding: 11px 14px;
+      border: 2.5px solid var(--border-brown);
+      border-radius: 12px;
+      font-size: 16px;
+      color: var(--text-main);
+    }
+
+    .certificate-card {
+      background-color: #FFF8EA;
+      border: 4px solid var(--border-brown);
+      border-radius: 22px;
+      padding: 14px;
+      box-shadow: 8px 8px 0 var(--border-brown);
+      max-width: 680px;
+      margin: 0 auto 24px;
+    }
+
+    .certificate-inner {
+      border: 2.5px dashed var(--accent-orange);
+      border-radius: 14px;
+      padding: 28px 20px;
+    }
+
+    .cert-seal {
+      display: inline-block;
+      background-color: var(--accent-yellow);
+      border: 2px solid var(--border-brown);
+      border-radius: 999px;
+      padding: 4px 16px;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .cert-title { font-size: clamp(20px, 3.5vw, 26px); }
+    .cert-sub { font-size: 14.5px; color: #7A6352; margin-bottom: 16px; }
+
+    .cert-name-display {
+      font-size: clamp(22px, 4vw, 30px);
+      color: var(--accent-orange);
+      border-bottom: 3px solid var(--border-brown);
+      display: inline-block;
+      padding: 2px 24px 4px;
+      margin-bottom: 16px;
+      max-width: 100%;
+      word-break: break-word;
+    }
+
+    .cert-body-text {
+      font-size: 15px;
+      max-width: 500px;
+      margin: 0 auto 18px;
+      line-height: 1.6;
+    }
+
+    .cert-footer {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      border-top: 1.5px solid #D6C3A5;
+      padding-top: 12px;
+      font-size: 13px;
+      color: #6B5648;
+    }
+
+    /* 錯題檢討區 */
+    .review-list-box {
+      text-align: left;
+      max-width: 720px;
+      margin: 0 auto 22px;
+      font-size: 14.5px;
+    }
+
+    .review-list-box h4 {
+      font-size: 18px;
+      color: #C92A2A;
+      margin-bottom: 12px;
+    }
+
+    .review-card {
+      background-color: #FFFDF9;
+      border: 2px solid var(--border-brown);
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+    }
+
+    .review-card:last-child { margin-bottom: 0; }
+    .review-q { font-weight: 800; color: var(--text-main); margin-bottom: 8px; line-height: 1.5; }
+    .review-ans { margin-bottom: 4px; padding: 6px 10px; border-radius: 8px; font-weight: 700; font-size: 14px; }
+    .review-ans.mine { background-color: #FFE5E5; color: #780000; }
+    .review-ans.right { background-color: #D8F3DC; color: #1B4332; }
+    .review-exp { margin-top: 8px; color: var(--text-sub); font-size: 14px; line-height: 1.55; }
+
+    .all-correct-box {
+      background-color: #D8F3DC;
+      border: 2.5px solid #2B8A3E;
+      color: #1B4332;
+      border-radius: 16px;
+      padding: 16px 20px;
+      max-width: 680px;
+      margin: 0 auto 22px;
+      font-weight: 800;
+      font-size: 16px;
+    }
+
+    @keyframes slideInRight {
+      0% { opacity: 0; transform: translateX(24px); }
+      100% { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.94); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+
+    @media (max-width: 720px) {
+      .hero, .quiz-box { padding: 20px 16px; border-radius: 18px; }
+      .start-cover, .quiz-hud, .question-card, .score-banner, .review-list-box { padding: 14px; }
+      .certificate-card { box-shadow: 5px 5px 0 var(--border-brown); padding: 10px; }
+      .certificate-inner { padding: 20px 14px; }
+      .cert-footer { flex-direction: column; align-items: center; text-align: center; gap: 4px; }
+      .action-btn { width: 100%; }
+    }
+
+    @media (max-width: 480px) {
+      .opt-btn { padding: 12px; gap: 10px; }
+      .opt-letter { width: 26px; height: 26px; font-size: 13px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- 頂部加熱進度條 -->
+  <div id="scrollProgress"></div>
+
+  <!-- 頂部固定導覽列 -->
+  <nav class="site-nav" aria-label="主導覽列">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">🔥 <span>微波爐小教室</span></a>
+      <div class="nav-links">
+        <a href="index.html" class="nav-link">首頁</a>
+        <a href="pretest.html" class="nav-link">課前暖身</a>
+        <a href="unit1.html" class="nav-link">單元一</a>
+        <a href="unit2.html" class="nav-link">單元二</a>
+        <a href="unit3.html" class="nav-link">單元三</a>
+        <a href="quiz.html" class="nav-link active">總測驗</a>
+      </div>
+      <button id="soundToggleBtn" class="sound-toggle" type="button">🔇 音效關</button>
+    </div>
+  </nav>
+
+  <main class="container">
+    <section class="hero reveal">
+      <span class="badge">FINAL CHALLENGE｜結業總測驗</span>
+      <h1>微波達人畢業考：生活情境實戰</h1>
+      <p>
+        學完了「加熱原理」、「安全使用」與「美味實作」，來測試看看你的微波功力吧！<br />
+        共 8 題，<strong>點完答案會自動跳下一題</strong>，最後統一檢討錯題。答對 <strong>6 題（75 分）以上</strong>就能領取專屬證書！
+      </p>
+    </section>
+
+    <section class="reveal">
+      <h2 class="section-title"><span class="tag">QUIZ</span> 情境實戰測驗區</h2>
+      <div class="quiz-box" id="quizContainer">
+        <div class="start-cover">
+          <div class="start-icon">🎓</div>
+          <h3>準備好挑戰微波達人認證了嗎？</h3>
+          <p>測驗題目結合日常超商微波、容器安全判斷與零失敗料理技巧，作答完畢後將立即呈現總成績與錯題檢討。</p>
+          <div class="unit-pills-row">
+            <span class="u-pill">📡 單元一：原理與瓦數</span>
+            <span class="u-pill">🛡️ 單元二：安全與突沸</span>
+            <span class="u-pill">🍳 單元三：白飯與蒸蛋</span>
+          </div>
+          <button type="button" class="action-btn purple" onclick="startFinalQuiz()">🚀 開始進行 8 題結業總測驗</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 底部真實跳轉按鈕 -->
+    <footer class="page-nav-footer reveal">
+      <a href="unit3.html" class="next-page-btn secondary">← 返回單元三</a>
+      <a href="index.html" class="next-page-btn">🏠 回到課程首頁</a>
+    </footer>
+  </main>
+
+  <!-- 共用腳本先載入，Tone.js 後載入避免 CDN 慢時卡住畫面 -->
+  <script src="app.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js" defer></script>
+
+  <!-- 結業總測驗專屬邏輯（點完直接跳下一題，最後統一錯題檢討） -->
+  <script>
+    const quizBank = [
+      ["單元一｜加熱原理", "Q1. 買回家的超商厚切便當，每次微波完都「外圍滾燙、正中間的白飯還冰冰的」，最根本的物理原因是什麼？", ["微波只能穿透食物表面約 2.5～3 公分，中心需靠熱傳導", "白飯裡完全沒有水分子，所以微波爐偵測不到", "微波爐轉盤轉得太快，把熱氣都甩到便當外圍了"], 0, "微波穿透深度只有 2.5～3 公分，厚便當或大碗飯只要「鋪平或中間挖洞」，就能讓中心快速受熱均勻。"],
+      ["單元一｜瓦數換算", "Q2. 超商微波食品包裝標示「1000W 加熱 1 分鐘」，但你家裡的微波爐只有 500W，應該設定多久才熱得透？", ["維持 1 分鐘就好，才不會把食物烤焦", "拉長為 2 分鐘，補償較低瓦數的加熱能量", "縮短為 30 秒，避免低功率運轉太久"], 1, "總熱能＝瓦數 × 時間（1000W × 60秒 ＝ 60,000 焦耳）。自家只有 500W 時，時間需加倍為 120 秒（2 分鐘）才能提供相同熱量！"],
+      ["單元二｜輻射與營養", "Q3. 長輩擔心「用微波爐加熱食物會殘留致癌輻射，而且把營養都破壞光了」，下列哪個說法最正確？", ["微波爐使用游離輻射，加熱完必須等 10 分鐘讓輻射消散", "只要站在微波爐旁邊，食物裡的輻射就會傳染到人身上", "微波是非游離輻射不會致癌；且因加熱時間短、不需大量水煮，反而更能保留維生素"], 2, "微波屬於「非游離輻射」（與手機、Wi-Fi 同類），只會讓水分子摩擦生熱，不會讓食物帶有輻射；加熱時間短、用水少，水溶性維生素通常比水煮保留得更多！"],
+      ["單元二｜危險禁忌", "Q4. 下列哪一組物品「絕對不能」直接放進微波爐加熱，否則會產生電弧火花或爆裂？", ["純白陶瓷碗、耐熱玻璃保鮮盒（已開蓋）", "鋁箔包飲料、忘記拿出來的鐵湯匙、帶殼水煮蛋", "PP（5 號）微波餐盒（蓋子留透氣縫）、紙盤吐司"], 1, "鋁箔包內層含有鋁箔金屬膜、鐵湯匙是金屬，都會反射微波產生電弧火花；帶殼蛋則是密閉空間受熱蒸氣膨脹，會直接炸裂！"],
+      ["單元二｜突沸危機", "Q5. 用光滑馬克杯微波加熱「純水」或「黑咖啡」時，明明沒看到冒泡泡，一拿出來加糖粉卻突然整杯噴濺出來，這是什麼現象？", ["水分子結冰膨脹，把熱水擠出杯口", "杯子材質太薄導致漏電", "突沸現象（過熱液體受擾動瞬間劇烈沸騰），可在杯內放一根木筷預防"], 2, "光滑杯壁缺乏氣泡附著點，水溫超過 100°C 仍表面平靜；一旦晃動或投入粉末就會發生「突沸」噴濺！加熱時放一根木筷、避免加熱過久，加熱後靜置 30 秒再取出。"],
+      ["單元三｜微波白飯", "Q6. 想用微波爐直接把「生米煮成 Q 彈白飯」，下列哪個步驟最關鍵？", ["用淺平盤裝米、蓋子完全密封扣緊，最強火連續轉 10 分鐘", "用深度耐熱容器裝泡過 30 分鐘的米（水量＝米量＋0.5 杯），覆膜戳洞，700W 高火 7 分鐘後再燜 3 分鐘", "生米不用加水，直接放進微波爐乾烤 3 分鐘"], 1, "深容器可防止溢出；水量＝米量＋0.5 杯，先浸泡 30 分鐘，700W 高火 7 分鐘後再燜 3 分鐘，米芯就能熟透。"],
+      ["單元三｜鏡面蒸蛋", "Q7. 每次用微波爐做蒸蛋，表面都坑坑洞洞像菜瓜布，該如何調整才能做出「零氣孔鏡面蒸蛋」？", ["改用最強火（1000W）快速衝熟，而且不要蓋保鮮膜", "蛋液裡不要加水，直接整顆打進碗裡用高火加熱", "蛋液與溫水以 1:2.2 垂直打散並過篩，蓋保鮮膜戳洞，用 360W 分段慢熱"], 2, "蜂窩孔洞是因為高火讓蛋液沸騰冒大泡！過篩去除氣泡、保鮮膜戳洞透氣，並用 360W 分段微波就能蒸出光滑鏡面。"],
+      ["單元三｜鎖水時蔬", "Q8. 用微波爐燙花椰菜或青江菜時，怎麼做才能保留翠綠顏色與清脆口感，不會乾癟烤焦？", ["洗淨後保留表面殘留的水珠，切適口大小（≤3cm）加蓋留縫，高火短時間蒸熟", "用紙巾把菜葉擦到全乾，包一層鋁箔紙高火烤 8 分鐘", "整顆蔬菜不切直接放進微波爐，開解凍模式 1 分鐘"], 0, "利用洗菜殘留的水分加上「加蓋留透氣縫」，能在碗內形成蒸氣環境，高火約 2 分鐘就能快速鎖水燙熟，保留營養與脆度！"]
+    ];
+
+    const $ = id => document.getElementById(id);
+    let qIdx, score, wrongList, isAdvancing;
+
+    function startFinalQuiz() {
+      qIdx = score = 0;
+      wrongList = [];
+      isAdvancing = false;
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      isAdvancing = true;
+      setTimeout(() => { isAdvancing = false; }, 350);
+      const [unit, question, options] = quizBank[qIdx];
+      $("quizContainer").innerHTML = `
+        <div class="quiz-hud">
+          <div class="hud-top">
+            <span>📝 測驗進度：第 ${qIdx + 1} / ${quizBank.length} 題</span>
+            <span class="unit-tag-badge">${unit}</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" style="width:${(qIdx / quizBank.length) * 100}%"></div>
+          </div>
+        </div>
+        <div class="q-stage slide-in">
+          <div class="question-card"><div class="q-scenario">${question}</div></div>
+          <div class="options-list">${options.map((t, i) =>
+            `<button type="button" class="opt-btn" onclick="selectOption(${i}, this)">
+              <span class="opt-letter">${"ABC"[i]}</span>
+              <span>${t}</span>
+            </button>`).join("")}
+          </div>
+        </div>`;
+    }
+
+    function selectOption(chosen, btn) {
+      if (isAdvancing) return;
+      isAdvancing = true;
+
+      const [unit, question, options, answer, explain] = quizBank[qIdx];
+      document.querySelectorAll(".opt-btn").forEach(b => b.disabled = true);
+      btn.classList.add("picked");
+
+      if (window.MicrowaveAudio) MicrowaveAudio.playBeep();
+
+      if (chosen === answer) {
+        score++;
+      } else {
+        wrongList.push({
+          unit,
+          question,
+          myAns: options[chosen],
+          rightAns: options[answer],
+          explain
+        });
+      }
+
+      setTimeout(() => {
+        if (++qIdx < quizBank.length) renderQuestion();
+        else renderResult();
+      }, 240);
+    }
+
+    function renderResult() {
+      const points = Math.round((score / quizBank.length) * 100);
+      const passed = score >= 6;
+      const now = new Date();
+      const certCode = Math.random().toString(36).substring(2, 6).toUpperCase();
+      if (passed && window.MicrowaveAudio) MicrowaveAudio.playWin();
+
+      const reviewHtml = wrongList.length
+        ? `<div class="review-list-box">
+            <h4>📌 錯題檢討（共 ${wrongList.length} 題）</h4>
+            ${wrongList.map(item => `
+              <div class="review-card">
+                <div class="review-q">[${item.unit}] ${item.question}</div>
+                <div class="review-ans mine">❌ 你的答案：${item.myAns}</div>
+                <div class="review-ans right">✅ 正確答案：${item.rightAns}</div>
+                <div class="review-exp">💡 詳解：${item.explain}</div>
+              </div>
+            `).join("")}
+          </div>`
+        : `<div class="all-correct-box">🎉 太強了！全部答對，沒有任何錯題！</div>`;
+
+      const certificate = `
+        <div class="certificate-card">
+          <div class="certificate-inner">
+            <div class="cert-seal">🏅 CERTIFIED MICROWAVE MASTER</div>
+            <div class="cert-title">《微波爐小教室》達人認證證書</div>
+            <div class="cert-sub">茲證明學員</div>
+            <div class="cert-name-display" id="certNameText">微波料理達人</div>
+            <div class="cert-body-text">已完成「加熱原理與瓦數換算」、「安全使用與突沸預防」及「白飯配鏡面蒸蛋實作」三大核心課程，並通過結業情境實戰測驗（成績：<strong>${points} 分</strong>），特頒此證以資鼓勵！</div>
+            <div class="cert-footer">
+              <span>發證日期：${now.getFullYear()} 年 ${now.getMonth() + 1} 月 ${now.getDate()} 日</span>
+              <span>認證編號：MW-${now.getFullYear()}-${certCode}</span>
+            </div>
+          </div>
+        </div>`;
+
+      $("quizContainer").innerHTML = `
+        <div class="result-wrap">
+          <div class="score-banner">
+            <strong>${passed ? "🎊 恭喜通過《微波爐小教室》結業總測驗！" : "💪 差一點點就拿到認證證書囉！"}</strong>
+            <div class="score-big">${points} 分（答對 ${score} / ${quizBank.length} 題）</div>
+            ${passed ? `<div>請在下方輸入你的名字或暱稱，製作專屬電子證書（可截圖保存）：</div>
+            <div class="name-input-bar"><input type="text" id="studentNameInput" maxlength="16" placeholder="請輸入你的姓名或暱稱..." oninput="updateCertName()" /></div>`
+            : `<div>答對 <strong>6 題（75 分）</strong>即可解鎖《微波爐小教室》達人認證證書，先看看下方錯題檢討再挑戰一次吧！</div>`}
+          </div>
+          ${passed ? certificate : ""}
+          ${reviewHtml}
+          <button type="button" class="action-btn purple" onclick="startFinalQuiz()">${passed ? "🔄 重新挑戰滿分 100 分" : "🔥 立刻重新挑戰，領取結業證書！"}</button>
+        </div>`;
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function updateCertName() {
+      $("certNameText").textContent = $("studentNameInput").value.trim() || "微波料理達人";
+    }
+  </script>
+</body>
+</html>

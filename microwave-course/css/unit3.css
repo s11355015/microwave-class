@@ -1,0 +1,558 @@
+/* === 單元三專屬樣式（含《微波主廚上菜秀》動態動畫與實作精算機） === */
+
+/* 1. 單元主視覺 */
+.hero {
+  background: linear-gradient(135deg, #FFF3DC 0%, #FFE4BD 100%);
+  border: 3px solid var(--border-brown);
+  border-radius: 22px;
+  padding: 30px 26px;
+  box-shadow: var(--shadow-lg);
+  margin-top: 12px;
+  margin-bottom: 34px;
+}
+.badge {
+  display: inline-block;
+  background-color: #2B8A3E;
+  color: #FFFDF9;
+  font-size: 14px;
+  font-weight: 900;
+  padding: 4px 14px;
+  border-radius: 999px;
+  border: 2px solid var(--border-brown);
+  margin-bottom: 12px;
+}
+.hero h1 { font-size: 30px; font-weight: 900; margin-bottom: 10px; line-height: 1.35; }
+.hero p { font-size: 16px; font-weight: 500; color: var(--text-sub); }
+
+/* 通用區塊標題 */
+.section-title {
+  font-size: 23px;
+  font-weight: 900;
+  color: var(--text-main);
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.section-title span.tag {
+  background-color: var(--accent-yellow);
+  border: 2px solid var(--border-brown);
+  border-radius: 8px;
+  padding: 2px 10px;
+  font-size: 14px;
+  font-weight: 900;
+}
+
+/* 2. 教學影片＋互動簡報 */
+.media-section { margin-bottom: 40px; }
+.microwave-frame {
+  background-color: var(--card-bg);
+  border: 3px solid var(--border-brown);
+  border-radius: 22px;
+  padding: 20px;
+  box-shadow: var(--shadow-lg);
+  display: grid;
+  grid-template-columns: 1fr 140px;
+  gap: 18px;
+  align-items: stretch;
+  margin-bottom: 18px;
+}
+.video-box {
+  background-color: #F4E6CE;
+  border: 2.5px solid var(--border-brown);
+  border-radius: 14px;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  padding: 0;
+}
+.video-box iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none; }
+.yt-cover {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  cursor: pointer;
+  background: linear-gradient(135deg, #F4E6CE 0%, #FFE4BD 100%);
+  color: var(--text-main);
+  font: 900 18px "Chiron GoRound TC", "Noto Sans TC", sans-serif;
+}
+.microwave-panel {
+  background-color: var(--soft-beige);
+  border: 2.5px solid var(--border-brown);
+  border-radius: 14px;
+  padding: 16px 10px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+}
+.led-display {
+  background-color: #4A5D4E;
+  color: #D8F3DC;
+  font-size: 20px;
+  font-weight: 900;
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 2px solid var(--border-brown);
+  width: 100%;
+  text-align: center;
+}
+.dial {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background-color: var(--accent-yellow);
+  border: 3px solid var(--border-brown);
+  position: relative;
+}
+.dial::after {
+  content: "";
+  position: absolute;
+  width: 4px;
+  height: 18px;
+  background-color: var(--border-brown);
+  top: 6px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-radius: 2px;
+}
+.panel-note { font-size: 13px; font-weight: 700; text-align: center; color: #6B5648; }
+
+.slides-card {
+  background-color: var(--card-bg);
+  border: 3px solid var(--border-brown);
+  border-radius: 22px;
+  padding: 20px;
+  box-shadow: var(--shadow-lg);
+}
+.lazy-cover {
+  width: 100%;
+  min-height: 220px;
+  background: linear-gradient(135deg, #F7EFE0 0%, #FFE4BD 100%);
+  border: 2.5px solid var(--border-brown);
+  border-radius: 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 26px 20px;
+  cursor: pointer;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+.lazy-cover:hover { transform: translateY(-2px); box-shadow: 0 6px 0 rgba(74, 59, 50, 0.12); }
+.slides-iframe-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 2.5px solid var(--border-brown);
+  border-radius: 14px;
+  overflow: hidden;
+}
+.slides-iframe-wrap iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none; }
+.cover-icon { font-size: 44px; margin-bottom: 8px; }
+.cover-title { font-size: 20px; font-weight: 900; margin-bottom: 6px; }
+.cover-desc { font-size: 15px; font-weight: 500; color: var(--text-sub); max-width: 540px; margin-bottom: 16px; }
+.load-slide-btn, .open-game-btn {
+  background-color: var(--accent-green);
+  color: #FFFDF9;
+  border: 2.5px solid var(--border-brown);
+  border-radius: 12px;
+  padding: 12px 24px;
+  font-size: 16px;
+  font-weight: 900;
+  cursor: pointer;
+  box-shadow: 4px 4px 0px var(--border-brown);
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+.load-slide-btn:active, .open-game-btn:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0px var(--border-brown); }
+.open-game-btn { background-color: var(--accent-orange); }
+
+/* 3. 核心實作秘訣卡 */
+.concept-section { margin-bottom: 40px; }
+.concept-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+.concept-card {
+  background-color: var(--card-bg);
+  border: 2.5px solid var(--border-brown);
+  border-radius: 18px;
+  padding: 20px;
+  box-shadow: 4px 4px 0px var(--border-brown);
+}
+.concept-card h3 { font-size: 19px; font-weight: 900; color: var(--accent-orange); margin-bottom: 8px; }
+.concept-card p { font-size: 15px; font-weight: 500; }
+
+/* 4. 《微波主廚上菜秀》 */
+.game-section { margin-bottom: 40px; }
+.game-box {
+  background: linear-gradient(180deg, #FFFDF9 0%, #FFF6E5 100%);
+  border: 3px solid var(--border-brown);
+  border-radius: 22px;
+  padding: 22px;
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+}
+.briefing-panel {
+  background-color: var(--card-bg);
+  border: 2.5px solid var(--border-brown);
+  border-radius: 16px;
+  padding: 22px 20px;
+  text-align: center;
+  animation: popIn 0.3s ease;
+}
+.briefing-title { font-size: 21px; font-weight: 900; margin-bottom: 6px; }
+.briefing-sub { font-size: 15px; font-weight: 500; color: var(--text-sub); margin-bottom: 16px; }
+.briefing-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; text-align: left; margin-bottom: 16px; }
+.briefing-col { border: 2.5px solid var(--border-brown); border-radius: 14px; padding: 14px 16px; background-color: var(--bg-cream); }
+.briefing-col h4 { font-size: 16px; font-weight: 900; color: var(--accent-orange); margin-bottom: 6px; }
+.briefing-col ol { padding-left: 20px; font-size: 14px; font-weight: 700; line-height: 1.7; }
+.trap-note {
+  background-color: #FFE3E3;
+  border: 2px solid var(--accent-red);
+  color: #780000;
+  border-radius: 12px;
+  padding: 10px 14px;
+  font-size: 14px;
+  font-weight: 800;
+  margin-bottom: 18px;
+}
+
+.serve-hud { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 12px; }
+.hud-pill {
+  background-color: var(--card-bg);
+  border: 2.5px solid var(--border-brown);
+  border-radius: 999px;
+  padding: 5px 14px;
+  font-size: 14.5px;
+  font-weight: 900;
+}
+.hud-pill.timer { background-color: #D8F3DC; color: #1B4332; }
+.hud-pill.penalty { background-color: #FFE3E3; color: var(--accent-red); }
+.hud-pill.count { background-color: var(--soft-peach); color: var(--accent-orange); }
+
+.serve-feed {
+  background-color: #2B303A;
+  color: #FFD43B;
+  border: 2.5px solid var(--border-brown);
+  border-radius: 12px;
+  padding: 8px 14px;
+  font-size: 14.5px;
+  font-weight: 800;
+  text-align: center;
+  margin-bottom: 14px;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.15s ease;
+}
+.serve-feed.warn { color: #FF8787; }
+.serve-feed.good { color: #8CE99A; }
+
+/* 客人點餐卡（進場滑入） */
+.customer-bar {
+  background-color: var(--card-bg);
+  border: 2.5px solid var(--border-brown);
+  border-radius: 16px;
+  padding: 14px 16px;
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  box-shadow: 4px 4px 0px var(--border-brown);
+}
+.customer-bar.slide-in { animation: slideInRight 0.32s cubic-bezier(0.22, 1, 0.36, 1); }
+.cust-info { display: flex; align-items: center; gap: 12px; }
+.cust-face {
+  font-size: 38px;
+  width: 60px;
+  height: 60px;
+  background-color: var(--soft-peach);
+  border: 2.5px solid var(--border-brown);
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.cust-name { font-size: 14px; font-weight: 900; color: #7A6352; }
+.cust-order-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+.order-chip {
+  background-color: var(--bg-cream);
+  border: 2px solid var(--border-brown);
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-size: 14px;
+  font-weight: 900;
+  color: var(--text-main);
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+.order-chip.done {
+  background-color: #D8F3DC;
+  border-color: #2B8A3E;
+  color: #1B4332;
+  text-decoration: line-through;
+}
+
+/* 雙線料理台 */
+.stations-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.station-card {
+  position: relative;
+  background-color: var(--card-bg);
+  border: 2.5px solid var(--border-brown);
+  border-radius: 18px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.station-card.shake { animation: errShake 0.28s ease; }
+.station-header { display: flex; justify-content: space-between; align-items: center; font-size: 16px; font-weight: 900; }
+.station-status-badge {
+  font-size: 12px;
+  font-weight: 900;
+  padding: 2px 9px;
+  border-radius: 999px;
+  border: 1.5px solid var(--border-brown);
+  background-color: var(--bg-cream);
+}
+.station-status-badge.ready { background-color: #D8F3DC; color: #1B4332; animation: pulseReady 0.8s infinite alternate; }
+.station-status-badge.cooking { background-color: var(--accent-yellow); color: var(--text-main); }
+
+.station-visual {
+  position: relative;
+  background: radial-gradient(circle, #FFFDF9 0%, #F4E6CE 100%);
+  border: 2.5px solid var(--border-brown);
+  border-radius: 14px;
+  height: 112px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 8px;
+  overflow: hidden;
+  transition: box-shadow 0.2s ease, background 0.2s ease;
+}
+.station-visual.cooking {
+  background: radial-gradient(circle, #FFF9DB 0%, #FFE066 100%);
+  box-shadow: inset 0 0 18px rgba(247, 103, 7, 0.35);
+  animation: ovenHum 0.22s infinite alternate;
+}
+.station-visual.ready {
+  background: radial-gradient(circle, #EBFBEE 0%, #B2F2BB 100%);
+}
+.vis-emoji { font-size: 38px; line-height: 1.1; margin-bottom: 4px; }
+.vis-emoji.pop { animation: popBounce 0.32s cubic-bezier(0.34, 1.56, 0.64, 1); }
+.vis-label { font-size: 13px; font-weight: 800; color: var(--text-sub); }
+.cook-bar-wrap {
+  width: 86%;
+  height: 12px;
+  background-color: #E6D5B8;
+  border: 2px solid var(--border-brown);
+  border-radius: 999px;
+  overflow: hidden;
+  margin-top: 6px;
+}
+.cook-bar-fill {
+  height: 100%;
+  width: 0%;
+  background: repeating-linear-gradient(
+    -45deg,
+    #F76707,
+    #F76707 8px,
+    #FF922B 8px,
+    #FF922B 16px
+  );
+  background-size: 24px 24px;
+  animation: barStripe 0.55s linear infinite;
+  transition: width 0.14s linear;
+}
+.cook-bar-fill.done { background: #2B8A3E; animation: none; }
+
+/* 飄字回饋 */
+.float-pop {
+  position: absolute;
+  top: 42%;
+  left: 50%;
+  transform: translate(-50%, 0);
+  font-family: "Chiron GoRound TC", sans-serif;
+  font-size: 18px;
+  font-weight: 900;
+  pointer-events: none;
+  z-index: 10;
+  white-space: nowrap;
+  animation: popUpFade 0.68s ease-out forwards;
+  text-shadow: 1px 1px 0 #FFFDF9, -1px -1px 0 #FFFDF9, 1px -1px 0 #FFFDF9, -1px 1px 0 #FFFDF9;
+}
+.float-pop.ok { color: #2B8A3E; }
+.float-pop.bad { color: #E03131; }
+.float-pop.serve { color: #E67700; font-size: 21px; }
+
+.step-btn-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+.step-btn {
+  background-color: var(--bg-cream);
+  border: 2px solid var(--border-brown);
+  border-radius: 10px;
+  padding: 9px 8px;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--text-main);
+  cursor: pointer;
+  text-align: center;
+  line-height: 1.3;
+  transition: transform 0.1s ease, background-color 0.12s ease;
+}
+.step-btn:hover { background-color: var(--soft-peach); transform: translateY(-1px); }
+.step-btn:active { transform: scale(0.95); }
+.step-btn.trap { background-color: #FFF5F5; }
+.step-btn.serve-btn {
+  grid-column: 1 / -1;
+  background-color: var(--accent-green);
+  color: #FFFDF9;
+  font-size: 14.5px;
+  padding: 10px;
+}
+.step-btn.serve-btn:not(:disabled) { animation: pulseServeBtn 0.8s infinite alternate; }
+.step-btn.serve-btn:disabled {
+  background-color: #CED4DA;
+  color: #6C757D;
+  cursor: not-allowed;
+  animation: none;
+}
+
+.closing-card {
+  background: linear-gradient(135deg, #2B303A 0%, #3E4552 100%);
+  color: #FFFDF9;
+  border: 3px solid var(--border-brown);
+  border-radius: 18px;
+  padding: 28px 22px;
+  text-align: center;
+  animation: popIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.closing-sign {
+  display: inline-block;
+  background-color: #FFD43B;
+  color: var(--text-main);
+  border: 2px solid #FFFDF9;
+  border-radius: 10px;
+  padding: 4px 16px;
+  font-size: 14px;
+  font-weight: 900;
+  margin-bottom: 12px;
+}
+.closing-card h3 { font-size: 25px; font-weight: 900; color: #FFD43B; margin-bottom: 10px; }
+.closing-card p { font-size: 15.5px; color: #E9ECEF; max-width: 580px; margin: 0 auto 18px; }
+.stats-row { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; margin-bottom: 20px; }
+.stat-box {
+  background-color: rgba(255, 255, 255, 0.1);
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-radius: 12px;
+  padding: 10px 18px;
+  min-width: 130px;
+}
+.stat-box .sv { font-size: 22px; font-weight: 900; color: #FFD43B; }
+.stat-box .sl { font-size: 13px; color: #E9ECEF; }
+
+/* 關鍵影格動畫 */
+@keyframes errShake {
+  0% { transform: translateX(0); }
+  25% { transform: translateX(-7px); }
+  50% { transform: translateX(7px); }
+  75% { transform: translateX(-4px); }
+  100% { transform: translateX(0); }
+}
+@keyframes popBounce {
+  0% { transform: scale(0.7); }
+  60% { transform: scale(1.22); }
+  100% { transform: scale(1); }
+}
+@keyframes popIn {
+  0% { opacity: 0; transform: scale(0.92); }
+  100% { opacity: 1; transform: scale(1); }
+}
+@keyframes slideInRight {
+  0% { opacity: 0; transform: translateX(28px); }
+  100% { opacity: 1; transform: translateX(0); }
+}
+@keyframes popUpFade {
+  0% { opacity: 1; transform: translate(-50%, 0) scale(0.9); }
+  100% { opacity: 0; transform: translate(-50%, -44px) scale(1.15); }
+}
+@keyframes ovenHum {
+  0% { transform: translateY(0px); }
+  100% { transform: translateY(-1.5px); }
+}
+@keyframes barStripe {
+  0% { background-position: 0 0; }
+  100% { background-position: 24px 0; }
+}
+@keyframes pulseReady {
+  0% { transform: scale(1); }
+  100% { transform: scale(1.08); }
+}
+@keyframes pulseServeBtn {
+  0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(43, 138, 62, 0.45); }
+  100% { transform: scale(1.015); box-shadow: 0 0 0 6px rgba(43, 138, 62, 0); }
+}
+
+/* 5. 實作精算機 */
+.tool-section { margin-bottom: 24px; }
+.tool-box {
+  background-color: var(--card-bg);
+  border: 3px solid var(--border-brown);
+  border-radius: 22px;
+  padding: 24px;
+  box-shadow: var(--shadow-lg);
+}
+.recipe-tabs { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
+.recipe-pill {
+  background-color: var(--bg-cream);
+  border: 2.5px solid var(--border-brown);
+  border-radius: 12px;
+  padding: 9px 18px;
+  font-size: 15px;
+  font-weight: 900;
+  cursor: pointer;
+  color: var(--text-main);
+}
+.recipe-pill.active { background-color: var(--accent-yellow); }
+.calc-inputs-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin-bottom: 18px; }
+.input-card { background-color: var(--bg-cream); border: 2px solid var(--border-brown); border-radius: 14px; padding: 14px 16px; }
+.input-card label { display: block; font-size: 14px; font-weight: 800; color: var(--text-main); margin-bottom: 6px; }
+.input-card input[type="number"], .input-card select {
+  width: 100%;
+  padding: 9px 12px;
+  border: 2px solid var(--border-brown);
+  border-radius: 10px;
+  font-size: 16px;
+  font-weight: 800;
+  background-color: var(--card-bg);
+  color: var(--accent-orange);
+}
+.input-hint { font-size: 12.5px; color: #7A6352; margin-top: 5px; }
+.recipe-output {
+  background-color: var(--soft-beige);
+  border: 2.5px solid var(--border-brown);
+  border-radius: 16px;
+  padding: 18px 20px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 14px;
+}
+.spec-card { background-color: var(--card-bg); border: 2px solid var(--border-brown); border-radius: 12px; padding: 14px; }
+.spec-title { font-size: 13px; font-weight: 800; color: #7A6352; margin-bottom: 4px; }
+.spec-val { font-size: 21px; font-weight: 900; color: var(--accent-orange); }
+.spec-sub { font-size: 13.5px; font-weight: 500; color: var(--text-sub); margin-top: 4px; }
+
+@media (max-width: 720px) {
+  .microwave-frame, .stations-grid, .briefing-grid { grid-template-columns: 1fr; }
+  .microwave-panel { flex-direction: row; padding: 12px; }
+  .led-display { width: auto; }
+  .hero h1 { font-size: 25px; }
+}

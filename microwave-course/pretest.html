@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>課前暖身：生活冷知識快問快答｜微波爐小教室</title>
+
+  <!-- 非阻塞字型載入：Chiron GoRound TC + Noto Sans TC -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@500;700;900&family=Noto+Sans+TC:wght@400;500;700&display=swap"
+    rel="stylesheet"
+    media="print"
+    onload="this.media='all'"
+  />
+  <noscript>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@500;700;900&family=Noto+Sans+TC:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+  </noscript>
+
+  <!-- 共用樣式 -->
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- 前測專屬樣式（完整響應式） -->
+  <style>
+    .container {
+      max-width: 820px;
+    }
+
+    h1, h2, h3, h4, .badge, .q-num, .btn, .q-title {
+      font-family: "Chiron GoRound TC", "Noto Sans TC", sans-serif;
+      font-weight: 900;
+      letter-spacing: 0.03em;
+    }
+
+    .header-card, .result-box {
+      background: linear-gradient(135deg, #FFF3DC, #FFE4BD);
+      border: 3px solid var(--border-brown);
+      border-radius: 22px;
+      padding: 28px 24px;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .header-card {
+      margin-top: 12px;
+      margin-bottom: 24px;
+    }
+
+    .badge {
+      display: inline-block;
+      background-color: var(--accent-yellow);
+      font-size: 14px;
+      padding: 4px 14px;
+      border-radius: 999px;
+      border: 2px solid var(--border-brown);
+      margin-bottom: 10px;
+    }
+
+    .header-card h1 {
+      font-size: clamp(23px, 4vw, 28px);
+      margin-bottom: 8px;
+      line-height: 1.35;
+    }
+
+    .header-card p {
+      font-size: clamp(14.5px, 2vw, 16px);
+      font-weight: 500;
+      color: var(--text-sub);
+    }
+
+    .progress-wrap {
+      background-color: var(--card-bg);
+      border: 2.5px solid var(--border-brown);
+      border-radius: 14px;
+      padding: 12px 18px;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      box-shadow: 4px 4px 0 var(--border-brown);
+    }
+
+    .progress-bar-bg {
+      flex: 1;
+      height: 14px;
+      background-color: #F4E6CE;
+      border: 2px solid var(--border-brown);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      width: 0;
+      background-color: var(--accent-green);
+      transition: width 0.35s ease;
+    }
+
+    .progress-text {
+      font-size: 14.5px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .quiz-stage-wrap {
+      overflow: hidden;
+    }
+
+    .q-card {
+      background-color: var(--card-bg);
+      border: 3px solid var(--border-brown);
+      border-radius: 18px;
+      padding: 22px;
+      box-shadow: var(--shadow-md);
+      animation: slideInRight 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .q-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .q-num {
+      background-color: var(--accent-orange);
+      color: #FFFDF9;
+      border: 2px solid var(--border-brown);
+      border-radius: 10px;
+      padding: 2px 11px;
+      font-size: 15px;
+      flex-shrink: 0;
+    }
+
+    .q-title {
+      font-size: clamp(16.5px, 2.5vw, 18.5px);
+      line-height: 1.5;
+    }
+
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .opt-btn {
+      width: 100%;
+      text-align: left;
+      background-color: var(--bg-cream);
+      border: 2.5px solid var(--border-brown);
+      border-radius: 12px;
+      padding: 13px 16px;
+      font: 700 clamp(14.5px, 2vw, 16px)/1.55 "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      color: var(--text-main);
+      cursor: pointer;
+      transition: transform 0.12s ease, background-color 0.15s ease;
+    }
+
+    .opt-btn:hover:not(:disabled) {
+      background-color: var(--soft-peach);
+      transform: translateX(4px);
+    }
+
+    .opt-btn:active:not(:disabled) {
+      transform: scale(0.985);
+    }
+
+    .opt-btn.picked {
+      background-color: var(--accent-yellow);
+      border-color: var(--accent-orange);
+    }
+
+    .opt-btn:disabled {
+      cursor: default;
+    }
+
+    .result-box {
+      display: none;
+      text-align: center;
+      margin-top: 12px;
+      animation: popIn 0.32s ease;
+    }
+
+    .result-box.show {
+      display: block;
+    }
+
+    .score-badge {
+      display: inline-block;
+      background-color: var(--accent-orange);
+      color: #FFFDF9;
+      font-size: clamp(22px, 4vw, 26px);
+      font-weight: 700;
+      padding: 8px 24px;
+      border-radius: 999px;
+      border: 3px solid var(--border-brown);
+      margin-bottom: 12px;
+    }
+
+    .result-box h2 {
+      font-size: clamp(20px, 3vw, 24px);
+      margin-bottom: 8px;
+    }
+
+    .result-box > p {
+      font-size: 15.5px;
+      font-weight: 500;
+      margin-bottom: 18px;
+      color: var(--text-sub);
+    }
+
+    /* 錯題檢討區 */
+    .review-list-box {
+      background-color: var(--card-bg);
+      border: 2.5px solid var(--border-brown);
+      border-radius: 16px;
+      padding: 18px;
+      text-align: left;
+      margin: 0 auto 20px;
+    }
+
+    .review-list-box h4 {
+      font-size: 17.5px;
+      color: #C92A2A;
+      margin-bottom: 12px;
+    }
+
+    .review-card {
+      background-color: #FFFDF9;
+      border: 2px solid var(--border-brown);
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+    }
+
+    .review-card:last-child {
+      margin-bottom: 0;
+    }
+
+    .review-q {
+      font-weight: 800;
+      color: var(--text-main);
+      margin-bottom: 8px;
+      line-height: 1.5;
+      font-size: 15px;
+    }
+
+    .review-ans {
+      margin-bottom: 5px;
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 14px;
+      line-height: 1.45;
+    }
+
+    .review-ans.mine { background-color: #FFE5E5; color: #780000; }
+    .review-ans.right { background-color: #D8F3DC; color: #1B4332; }
+
+    .review-exp {
+      margin-top: 8px;
+      color: var(--text-sub);
+      font-size: 14px;
+      line-height: 1.55;
+    }
+
+    .all-correct-box {
+      background-color: #D8F3DC;
+      border: 2.5px solid #2D6A4F;
+      color: #1B4332;
+      border-radius: 14px;
+      padding: 14px 18px;
+      margin-bottom: 20px;
+      font-weight: 800;
+      font-size: 15.5px;
+    }
+
+    .btn {
+      background-color: var(--accent-green);
+      color: #FFFDF9;
+      border: 2.5px solid var(--border-brown);
+      border-radius: 12px;
+      padding: 12px 24px;
+      font-size: 16px;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.12s ease, background-color 0.15s ease;
+    }
+
+    .btn:hover { background-color: #6B8B62; }
+    .btn:active { transform: scale(0.97); }
+
+    @keyframes slideInRight {
+      0% { opacity: 0; transform: translateX(24px); }
+      100% { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.94); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+
+    @media (max-width: 720px) {
+      .header-card, .result-box { padding: 20px 16px; border-radius: 18px; }
+      .progress-wrap { padding: 10px 14px; gap: 10px; }
+      .q-card { padding: 16px; }
+      .review-list-box { padding: 14px; }
+      .btn { width: 100%; }
+    }
+
+    @media (max-width: 480px) {
+      .q-header { flex-direction: column; gap: 8px; }
+      .opt-btn { padding: 12px 13px; }
+      .progress-text { font-size: 13.5px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- 頂部加熱進度條 -->
+  <div id="scrollProgress"></div>
+
+  <!-- 頂部固定導覽列 -->
+  <nav class="site-nav" aria-label="主導覽列">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">🔥 <span>微波爐小教室</span></a>
+      <div class="nav-links">
+        <a href="index.html" class="nav-link">首頁</a>
+        <a href="pretest.html" class="nav-link active">課前暖身</a>
+        <a href="unit1.html" class="nav-link">單元一</a>
+        <a href="unit2.html" class="nav-link">單元二</a>
+        <a href="unit3.html" class="nav-link">單元三</a>
+        <a href="quiz.html" class="nav-link">總測驗</a>
+      </div>
+      <button id="soundToggleBtn" class="sound-toggle" type="button">🔇 音效關</button>
+    </div>
+  </nav>
+
+  <main class="container">
+    <section class="header-card reveal">
+      <span class="badge">WARM-UP｜課前暖身（3 分鐘）</span>
+      <h1>⚡ 微波爐生活冷知識快問快答</h1>
+      <p>在開始看教學影片之前，先憑直覺猜猜看這 5 題！<strong>點完答案會自動跳下一題</strong>，最後一次公布成績與錯題檢討。</p>
+    </section>
+
+    <div class="progress-wrap reveal">
+      <div class="progress-bar-bg"><div class="progress-bar-fill" id="progressBar"></div></div>
+      <div class="progress-text" id="progressText">第 1 / 5 題</div>
+    </div>
+
+    <div class="quiz-stage-wrap" id="quizContainer"></div>
+
+    <div class="result-box" id="resultBox">
+      <div class="score-badge" id="scoreBadge"></div>
+      <h2 id="resultTitle"></h2>
+      <p id="resultDesc"></p>
+      <div id="reviewContainer"></div>
+      <button type="button" class="btn" onclick="resetQuiz()">🔄 重新玩一次</button>
+    </div>
+
+    <!-- 底部真實跳轉按鈕 -->
+    <footer class="page-nav-footer reveal">
+      <a href="index.html" class="next-page-btn secondary">← 返回首頁</a>
+      <a href="unit1.html" class="next-page-btn">進入單元一：認識微波爐 →</a>
+    </footer>
+  </main>
+
+  <!-- 共用腳本先載入，Tone.js 後載入避免 CDN 慢時卡住畫面 -->
+  <script src="app.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js" defer></script>
+
+  <!-- 前測專屬邏輯（點完直接跳下一題，最後統一錯題檢討） -->
+  <script>
+    const questions = [
+      {
+        q: "聽說「微波過的食物會殘留輻射，吃多了容易致癌」，這是真的嗎？",
+        options: [
+          "A. 真的，微波爐關閉後食物裡還會發光發熱、留有放射性",
+          "B. 假的，微波是非游離輻射，只讓水分子摩擦生熱、不會殘留",
+          "C. 只有盯著玻璃門看超過 10 秒，食物才會被注入輻射",
+          "D. 只要在拿出食物前對它大喊三聲「退散！」就沒事了"
+        ],
+        answer: 1,
+        explain: "正確答案是 B！微波屬於「非游離輻射」（能量比可見光還低，不足以破壞 DNA），它只是讓食物裡的水分子高速轉動摩擦生熱，電源一停微波就消失，完全不會殘留在食物裡（也不用喊退散）。"
+      },
+      {
+        q: "加熱一大塊冷凍白飯或厚便當時，常常「外面已經燙手、中心卻還是冰的」，為什麼？",
+        options: [
+          "A. 因為微波爐裡面其實住著一位拿吹風機的小精靈，只吹得到表面",
+          "B. 因為微波爐是從最中心開始往外加熱，只是熱氣散太快",
+          "C. 因為微波只能穿透食物表面約 2.5～3 公分，內部要靠熱慢慢傳導",
+          "D. 因為便當盒在轉盤上頭暈了，拒絕讓熱氣進去"
+        ],
+        answer: 2,
+        explain: "正確答案是 C！微波穿透食物的深度只有約 2.5～3 公分，超過這個厚度的地方只能靠外層的熱慢慢往內傳。所以加熱厚食物時，中途拿出來翻拌一下，或鋪平一點再微波，受熱會均勻很多！"
+      },
+      {
+        q: "想用微波爐快速煮一顆水煮蛋，只要在帶殼生雞蛋上「戳幾個小洞」就不會爆開了？",
+        options: [
+          "A. 沒錯，有戳洞讓蒸氣跑出來就很安全",
+          "B. 只要在放進去前跟雞蛋好好溝通、叫它冷靜就不會爆",
+          "C. 只要設定低火力並幫雞蛋蓋上小棉被就不會爆",
+          "D. 錯！帶殼蛋就算戳洞，蛋黃裡的蒸氣還是可能瞬間爆裂"
+        ],
+        answer: 3,
+        explain: "正確答案是 D！帶殼蛋即使在蛋殼戳洞，蛋黃膜內部仍會累積高壓蒸氣，非常容易在爐內或拿出來咬下時爆開燙傷。想用微波爐吃蛋，請把蛋打散攪勻，或把荷包蛋蛋黃戳破再加熱。"
+      },
+      {
+        q: "超商便當或外帶餐盒底部印有「三角形回收標誌 5 號（PP）」，代表一定可以進微波爐嗎？",
+        options: [
+          "A. 不一定！回收編號只代表材質，必須明確標示「可微波」與耐熱溫度才行",
+          "B. 可以，5 號代表「5 分鐘內隨便微波都無敵」",
+          "C. 不行，三角形代表「危險警告」，所有塑膠盒都會直接融化",
+          "D. 只要把回收標誌用立可白塗掉，微波爐就認不出來了"
+        ],
+        answer: 0,
+        explain: "正確答案是 A！三角形裡的數字只是「塑膠材質回收編號」，還需確認容器上是否有寫「可微波」（部分 5 號容器的透明上蓋可能是 1 號 PET 或 6 號 PS，加熱會變形溶出物質，記得先取下蓋子）。"
+      },
+      {
+        q: "測試新買的微波爐能不能正常運轉時，裡面什麼都不放直接「空轉 10 秒」有關係嗎？",
+        options: [
+          "A. 沒關係，剛好可以幫微波爐內部的空氣殺菌兼暖身",
+          "B. 只要把門打開空轉就不會傷到機器",
+          "C. 很危險！沒有食物吸收微波，能量會反射回機器導致零件損壞甚至冒火花",
+          "D. 沒關係，但微波爐會因為沒東西熱而感到空虛寂寞"
+        ],
+        answer: 2,
+        explain: "正確答案是 C！微波爐絕對不能「空轉」！當爐內沒有水分或食物吸收微波能量時，微波會在金屬內壁不斷反射並回衝發射器（磁控管），很容易燒壞零件甚至引發火花。想測試請務必放一杯水進去！"
+      }
+    ];
+
+    const $ = id => document.getElementById(id);
+    let qIdx = 0, correctCount = 0, wrongList = [], isAdvancing = false;
+
+    function startQuiz() {
+      qIdx = 0;
+      correctCount = 0;
+      wrongList = [];
+      isAdvancing = false;
+      $("resultBox").classList.remove("show");
+      $("quizContainer").style.display = "block";
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      isAdvancing = true;
+      setTimeout(() => { isAdvancing = false; }, 350);
+      const item = questions[qIdx];
+      $("progressBar").style.width = (qIdx / questions.length) * 100 + "%";
+      $("progressText").textContent = `第 ${qIdx + 1} / ${questions.length} 題`;
+      $("quizContainer").innerHTML = `
+        <div class="q-card">
+          <div class="q-header">
+            <span class="q-num">Q${qIdx + 1}</span>
+            <div class="q-title">${item.q}</div>
+          </div>
+          <div class="options">
+            ${item.options.map((opt, o) =>
+              `<button type="button" class="opt-btn" onclick="selectOption(this, ${o})">${opt}</button>`
+            ).join("")}
+          </div>
+        </div>`;
+    }
+
+    function selectOption(button, o) {
+      if (isAdvancing) return;
+      isAdvancing = true;
+
+      const item = questions[qIdx];
+      [...button.parentElement.children].forEach(btn => btn.disabled = true);
+      button.classList.add("picked");
+
+      if (window.MicrowaveAudio) MicrowaveAudio.playBeep();
+
+      if (o === item.answer) {
+        correctCount++;
+      } else {
+        wrongList.push({
+          num: qIdx + 1,
+          q: item.q,
+          myAns: item.options[o],
+          rightAns: item.options[item.answer],
+          explain: item.explain
+        });
+      }
+
+      setTimeout(() => {
+        if (++qIdx < questions.length) {
+          renderQuestion();
+        } else {
+          showResult();
+        }
+      }, 240);
+    }
+
+    function showResult() {
+      $("progressBar").style.width = "100%";
+      $("progressText").textContent = `已完成 ${questions.length} / ${questions.length} 題`;
+      $("quizContainer").style.display = "none";
+
+      if (window.MicrowaveAudio) MicrowaveAudio.playWin();
+
+      const [title, desc] = correctCount === questions.length
+        ? ["🏆 太神啦！你完全沒被無厘頭選項騙倒！", "5 題生活冷知識全部答對！接下來可以輕鬆瀏覽三個單元，直接挑戰用微波爐煮出一頓飯吧！"]
+        : correctCount >= 3
+        ? ["👏 直覺很準喔！只差幾個小細節！", "你已經掌握大部分微波爐常識了，先看看下方錯題檢討，再進入「單元一：認識微波爐」吧！"]
+        : ["🌱 暖身完成！這套課程就是為你設計的！", "答錯很正常（還是其實你是故意點搞笑選項的？），先看看下方錯題檢討，保證讓你從怕微波爐變成料理高手！"];
+
+      $("scoreBadge").textContent = `答對 ${correctCount} / ${questions.length} 題`;
+      $("resultTitle").textContent = title;
+      $("resultDesc").textContent = desc;
+
+      $("reviewContainer").innerHTML = wrongList.length
+        ? `<div class="review-list-box">
+            <h4>📌 錯題檢討（共 ${wrongList.length} 題）</h4>
+            ${wrongList.map(item => `
+              <div class="review-card">
+                <div class="review-q">Q${item.num}. ${item.q}</div>
+                <div class="review-ans mine">❌ 你的答案：${item.myAns}</div>
+                <div class="review-ans right">✅ 正確答案：${item.rightAns}</div>
+                <div class="review-exp">💡 詳解：${item.explain}</div>
+              </div>
+            `).join("")}
+          </div>`
+        : `<div class="all-correct-box">🎉 太強了！5 題全對，沒有任何錯題！</div>`;
+
+      $("resultBox").classList.add("show");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function resetQuiz() {
+      startQuiz();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    startQuiz();
+  </script>
+</body>
+</html>

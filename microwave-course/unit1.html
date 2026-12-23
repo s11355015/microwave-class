@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>單元一：原理、瓦數與選購指南｜微波爐小教室</title>
+
+  <!-- 非阻塞字型載入：Chiron GoRound TC + Noto Sans TC -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@500;700;900&family=Noto+Sans+TC:wght@400;500;700&display=swap"
+    rel="stylesheet"
+    media="print"
+    onload="this.media='all'"
+  />
+  <noscript>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@500;700;900&family=Noto+Sans+TC:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+  </noscript>
+
+  <!-- 共用樣式 ＋ 單元一專屬樣式 -->
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="css/unit1.css" />
+</head>
+<body>
+  <!-- 頂部加熱進度條 -->
+  <div id="scrollProgress"></div>
+
+  <!-- 頂部固定導覽列 -->
+  <nav class="site-nav" aria-label="主導覽列">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">🔥 <span>微波爐小教室</span></a>
+      <div class="nav-links">
+        <a href="index.html" class="nav-link">首頁</a>
+        <a href="pretest.html" class="nav-link">課前暖身</a>
+        <a href="unit1.html" class="nav-link active">單元一</a>
+        <a href="unit2.html" class="nav-link">單元二</a>
+        <a href="unit3.html" class="nav-link">單元三</a>
+        <a href="quiz.html" class="nav-link">總測驗</a>
+      </div>
+      <button id="soundToggleBtn" class="sound-toggle" type="button">🔇 音效關</button>
+    </div>
+  </nav>
+
+  <main class="container">
+    <!-- 1. 單元一標題 -->
+    <section class="hero reveal">
+      <span class="badge">UNIT 01｜認識微波爐</span>
+      <h1>加熱原理、瓦數換算與選購指南</h1>
+      <p>
+        為什麼微波爐不需要明火就能把食物弄熱？為什麼厚便當常會「外熱內冷」？<br />
+        先看下方教學影片與簡報，接著打開「深夜微波小店」送走今晚的 6 位客人順利打烊，底下還有超商微波瓦數換算器隨時幫你算時間！
+      </p>
+    </section>
+
+    <!-- 2. 教學影片與互動簡報 -->
+    <section class="media-section reveal">
+      <h2 class="section-title"><span class="tag">WATCH &amp; READ</span> 單元一教學影片與簡報</h2>
+      <div class="microwave-frame">
+        <div class="video-box">
+          <button type="button" class="yt-cover" onclick="loadVideo(this)">▶ 點擊播放單元一教學影片</button>
+        </div>
+        <div class="microwave-panel">
+          <div class="led-display">CHOOSE</div>
+          <div class="dial"></div>
+          <div class="panel-note">UNIT 01<br />教學影片</div>
+        </div>
+      </div>
+
+      <div class="slides-card" id="canvaCard">
+        <div class="lazy-cover" onclick="loadCanvaSlides()">
+          <div class="cover-icon">📑</div>
+          <div class="cover-title">單元一簡報</div>
+          <div class="cover-desc">
+            包含微波加熱原理、瓦數換算公式與選購比較圖解。點擊此處或下方按鈕即可展開翻閱！
+          </div>
+          <button type="button" class="load-slide-btn">📖 點擊展開簡報</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. 核心原理與選購指南 -->
+    <section class="concept-section reveal">
+      <h2 class="section-title"><span class="tag">KEY POINTS</span> 3 分鐘抓重點：原理與選購比較</h2>
+      <div class="concept-grid">
+        <div class="concept-card">
+          <h3>💧 水分子每秒 24.5 億次摩擦生熱</h3>
+          <p>微波會讓食物裡的水分子高速來回翻轉、彼此摩擦產生熱能。因此<strong>含水量越高</strong>的食物加熱越快；完全乾燥的空氣或紙巾則幾乎不會升溫。</p>
+        </div>
+        <div class="concept-card">
+          <h3>📏 穿透深度只有 2.5～3 公分</h3>
+          <p>微波只能深入食物表面約 2.5～3 公分，厚便當或大塊冷凍飯的中心必須靠外層熱度慢慢傳導。<strong>中途取出翻拌</strong>或<strong>鋪平留中空</strong>，就不會外燙內冰！</p>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>比較項目</th>
+              <th>定頻微波爐（傳統旋鈕常見）</th>
+              <th>變頻微波爐（電子面板常見）</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>火力控制方式</strong></td>
+              <td>用「加熱幾秒、暫停幾秒」間歇運轉來模擬中小火</td>
+              <td>能持續穩定輸出低功率（如 200W、300W）</td>
+            </tr>
+            <tr>
+              <td><strong>料理表現</strong></td>
+              <td>解凍肉類容易邊緣熟透、中間仍結冰</td>
+              <td>解凍均勻，做<strong>鏡面蒸蛋</strong>不易產生蜂窩氣孔</td>
+            </tr>
+            <tr>
+              <td><strong>轉盤 vs 平台式</strong></td>
+              <td><strong>轉盤式</strong>：價格親民，靠旋轉讓受熱均勻</td>
+              <td><strong>平台式</strong>：無轉盤空間更大，方型大便當不會卡住</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 4. 《深夜微波小店》 -->
+    <section class="shop-section reveal">
+      <h2 class="section-title"><span class="tag">GAME</span> 深夜微波小店：送走 6 位客人就打烊！</h2>
+      <div class="shop-box" id="shopContainer">
+        <div class="lazy-cover" onclick="openMidnightShop()">
+          <div class="cover-icon">🏪</div>
+          <div class="cover-title">深夜微波小店｜今晚共有 6 位客人預約</div>
+          <div class="cover-desc">
+            4 位料理熱像診斷 ＋ 2 位微波爐選購顧問！動手處理穿透深度、補水與瓦數補償，再幫客人挑選最適合的容量、定頻/變頻與轉盤/平台式機型。
+          </div>
+          <button type="button" class="open-shop-btn">🔔 點擊打開店門，開始營業！</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. 超商瓦數時間換算器 -->
+    <section class="calc-section reveal">
+      <h2 class="section-title"><span class="tag">TOOL</span> 工具：超商微波瓦數時間換算器</h2>
+      <div class="calc-box">
+        <p class="calc-desc">
+          平常買超商微波食品，包裝常印「700W 2分30秒」或「1000W 50秒」？輸入包裝上的資訊與你家微波爐的功率，立刻幫你算出精準秒數！
+        </p>
+        <div class="calc-grid">
+          <div class="calc-inputs">
+            <div class="input-card">
+              <label for="calcPkgW">1️⃣ 包裝標示功率（常見超商規格）</label>
+              <div class="watt-pills" id="pkgWattPills">
+                <button type="button" class="w-pill active" onclick="setPkgWatt(700, this)">700W</button>
+                <button type="button" class="w-pill" onclick="setPkgWatt(800, this)">800W</button>
+                <button type="button" class="w-pill" onclick="setPkgWatt(1000, this)">1000W</button>
+              </div>
+              <div class="inline-row">
+                <span>或自訂包裝功率：</span>
+                <input type="number" id="calcPkgW" min="100" max="2000" step="50" value="700" oninput="syncCalc()" /> <strong>W</strong>
+              </div>
+            </div>
+            <div class="input-card">
+              <label for="calcPkgMin">2️⃣ 包裝建議加熱時間</label>
+              <div class="inline-row">
+                <input type="number" id="calcPkgMin" min="0" max="30" value="2" oninput="syncCalc()" /> <strong>分</strong>
+                <input type="number" id="calcPkgSec" min="0" max="59" value="30" oninput="syncCalc()" aria-label="秒數" /> <strong>秒</strong>
+              </div>
+            </div>
+            <div class="input-card">
+              <label for="calcMyW">3️⃣ 我家微波爐功率（可看機身貼紙或說明書）</label>
+              <div class="watt-pills" id="myWattPills">
+                <button type="button" class="w-pill" onclick="setMyWatt(600, this)">600W</button>
+                <button type="button" class="w-pill active" onclick="setMyWatt(700, this)">700W</button>
+                <button type="button" class="w-pill" onclick="setMyWatt(800, this)">800W</button>
+                <button type="button" class="w-pill" onclick="setMyWatt(900, this)">900W</button>
+                <button type="button" class="w-pill" onclick="setMyWatt(1000, this)">1000W</button>
+              </div>
+              <div class="inline-row">
+                <span>或自訂自家功率：</span>
+                <input type="number" id="calcMyW" min="100" max="2000" step="50" value="700" oninput="syncCalc()" /> <strong>W</strong>
+              </div>
+            </div>
+          </div>
+          <div class="calc-result-panel" aria-live="polite">
+            <div style="font-size:15px; font-weight:800;">你家微波爐應設定時間</div>
+            <div class="calc-led" id="calcOutLed">02:30</div>
+            <div class="calc-note" id="calcOutNote">
+              包裝（700W）與你家（700W）功率相同，直接按 2 分 30 秒即可！
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. 底部真實跳轉按鈕 -->
+    <footer class="page-nav-footer reveal">
+      <a href="index.html" class="next-page-btn secondary">← 返回首頁</a>
+      <a href="unit2.html" class="next-page-btn">前往單元二：安全使用 →</a>
+    </footer>
+  </main>
+
+  <!-- 共用腳本先載入，Tone.js 後載入避免 CDN 慢時卡住畫面 -->
+  <script src="app.js" defer></script>
+  <script src="js/unit1-game.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>單元三：美味實作（白飯配蒸蛋）｜微波爐小教室</title>
+
+  <!-- 非阻塞字型載入：Chiron GoRound TC + Noto Sans TC -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@500;700;900&family=Noto+Sans+TC:wght@400;500;700&display=swap"
+    rel="stylesheet"
+    media="print"
+    onload="this.media='all'"
+  />
+  <noscript>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@500;700;900&family=Noto+Sans+TC:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+  </noscript>
+
+  <!-- 共用樣式 ＋ 單元三專屬樣式 -->
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="css/unit3.css" />
+</head>
+<body>
+  <!-- 頂部加熱進度條 -->
+  <div id="scrollProgress"></div>
+
+  <!-- 頂部固定導覽列 -->
+  <nav class="site-nav" aria-label="主導覽列">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">🔥 <span>微波爐小教室</span></a>
+      <div class="nav-links">
+        <a href="index.html" class="nav-link">首頁</a>
+        <a href="pretest.html" class="nav-link">課前暖身</a>
+        <a href="unit1.html" class="nav-link">單元一</a>
+        <a href="unit2.html" class="nav-link">單元二</a>
+        <a href="unit3.html" class="nav-link active">單元三</a>
+        <a href="quiz.html" class="nav-link">總測驗</a>
+      </div>
+      <button id="soundToggleBtn" class="sound-toggle" type="button">🔇 音效關</button>
+    </div>
+  </nav>
+
+  <main class="container">
+    <!-- 1. 單元三標題 -->
+    <section class="hero reveal">
+      <span class="badge">UNIT 03｜美味實作</span>
+      <h1>用微波爐做一頓飯：白飯配蒸蛋，一次學會</h1>
+      <p>
+        不用開火、不用顧爐火，一台微波爐就能變出 Q 彈熱白飯與零氣孔滑嫩鏡面蒸蛋！<br />
+        先看下方教學影片與簡報，接著挑戰<strong>《微波主廚上菜秀》</strong>，避開雷按鈕，用最快速度送走 5 位客人吧！
+      </p>
+    </section>
+
+    <!-- 2. 教學影片與互動簡報 -->
+    <section class="media-section reveal">
+      <h2 class="section-title"><span class="tag">WATCH &amp; READ</span> 單元三教學影片與簡報</h2>
+      <div class="microwave-frame">
+        <div class="video-box">
+          <button type="button" class="yt-cover" onclick="loadVideo(this)">▶ 點擊播放單元三教學影片</button>
+        </div>
+        <div class="microwave-panel">
+          <div class="led-display">COOK</div>
+          <div class="dial"></div>
+          <div class="panel-note">UNIT 03<br />美味實作</div>
+        </div>
+      </div>
+
+      <div class="slides-card" id="canvaCard3">
+        <div class="lazy-cover" onclick="loadCanvaSlides3()">
+          <div class="cover-icon">🍳</div>
+          <div class="cover-title">單元三簡報：用微波爐做一頓飯</div>
+          <div class="cover-desc">
+            包含微波白飯的「米量＋0.5杯水」浸泡與覆膜戳洞步驟、鏡面蒸蛋「1：2.2 蛋水比例」與分段低火秘訣。點擊即可展開翻閱！
+          </div>
+          <button type="button" class="load-slide-btn">📖 點擊展開簡報</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. 核心實作秘訣卡 -->
+    <section class="concept-section reveal">
+      <h2 class="section-title"><span class="tag">KEY POINTS</span> 3 分鐘抓重點：白飯與蒸蛋黃金法則</h2>
+      <div class="concept-grid">
+        <div class="concept-card">
+          <h3>🍚 微波白飯：水量＝米量＋0.5 杯</h3>
+          <p>洗米後倒入溫水（<strong>水量＝米量＋0.5 杯</strong>）靜置浸泡 <strong>30 分鐘</strong>，容器內高度不超過 <strong>2/3</strong>。加少許橄欖油並覆蓋耐熱保鮮膜（不碰到米、戳洞排氣），<strong>700W 高火 7 分鐘</strong>後再<strong>燜 3 分鐘</strong>就大功告成！</p>
+        </div>
+        <div class="concept-card">
+          <h3>🍮 鏡面蒸蛋：蛋液重 × 2.2 ＋ 垂直攪拌</h3>
+          <p>蛋打散秤重後，<strong>液體總量（含調味料＋40～50°C 溫水）＝蛋液重量 × 2.2</strong>。筷子<strong>垂直攪拌不繞圈</strong>避免打入空氣，過篩倒入先用熱水溫過的碗中，覆膜戳洞即可進爐。</p>
+        </div>
+        <div class="concept-card">
+          <h3>⏱️ 低火分段蒸 ＋ 餘熱靜置凝固</h3>
+          <p>蒸蛋最怕高火沸騰變蜂窩洞！設定 <strong>360W 分段微波</strong>（每段之間停 5～10 秒），看到<strong>邊緣凝固、中心還微水嫩</strong>就可取出，先不撕保鮮膜<strong>用餘熱靜置凝固</strong>，淋上醬油蔥花配白飯超滿足！</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. 《微波主廚上菜秀》（類似熊大上菜：送走 5 位客人＋計時＋干擾） -->
+    <section class="game-section reveal">
+      <h2 class="section-title"><span class="tag">GAME</span> 微波主廚上菜秀：送走 5 位客人計時挑戰！</h2>
+      <div class="game-box" id="serveGameContainer">
+        <div class="lazy-cover" onclick="showServeBriefing()">
+          <div class="cover-icon">🧑‍🍳</div>
+          <div class="cover-title">微波主廚上菜秀｜送走 5 位客人就打烊</div>
+          <div class="cover-desc">
+            雙線出餐節奏挑戰！趁白飯在微波爐裡加熱時，趕快去備料鏡面蒸蛋。小心裡面混了<strong>干擾雷按鈕</strong>，按錯會罰時 +3 秒喔！
+          </div>
+          <button type="button" class="open-game-btn">🍳 查看操作順序與規則</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. 實作精算機 -->
+    <section class="tool-section reveal">
+      <h2 class="section-title"><span class="tag">TOOL</span> 實作精算機：輸入你家的米量、蛋重與瓦數</h2>
+      <div class="tool-box">
+        <div class="recipe-tabs" id="recipeTabs">
+          <button type="button" class="recipe-pill active" onclick="switchCalcMode('rice', this)">🍚 我要煮白飯（算水量＋自家瓦數時間）</button>
+          <button type="button" class="recipe-pill" onclick="switchCalcMode('egg', this)">🍮 我要做鏡面蒸蛋（輸入蛋液克重精算）</button>
+        </div>
+        <div id="calcBody" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- 6. 底部真實跳轉按鈕 -->
+    <footer class="page-nav-footer reveal">
+      <a href="unit2.html" class="next-page-btn secondary">← 返回單元二</a>
+      <a href="quiz.html" class="next-page-btn">前往結業總測驗 →</a>
+    </footer>
+  </main>
+
+  <!-- 共用腳本先載入，Tone.js 後載入避免 CDN 慢時卡住畫面 -->
+  <script src="app.js" defer></script>
+  <script src="js/unit3-game.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js" defer></script>
+</body>
+</html>

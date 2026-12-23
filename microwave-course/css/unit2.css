@@ -1,0 +1,437 @@
+/* === 單元二專屬樣式（含《極限爆破接接樂》與 3 秒安全快篩） === */
+
+/* 1. 單元主視覺 */
+.hero {
+  background: linear-gradient(135deg, #FFF3DC 0%, #FFE4BD 100%);
+  border: 3px solid var(--border-brown);
+  border-radius: 22px;
+  padding: 30px 26px;
+  box-shadow: var(--shadow-lg);
+  margin-top: 12px;
+  margin-bottom: 34px;
+}
+.badge {
+  display: inline-block;
+  background-color: var(--accent-red);
+  color: #FFFDF9;
+  font-size: 14px;
+  font-weight: 900;
+  padding: 4px 14px;
+  border-radius: 999px;
+  border: 2px solid var(--border-brown);
+  margin-bottom: 12px;
+}
+.hero h1 { font-size: 30px; font-weight: 900; margin-bottom: 10px; line-height: 1.35; }
+.hero p { font-size: 16px; font-weight: 500; color: var(--text-sub); }
+
+/* 通用區塊標題 */
+.section-title {
+  font-size: 23px;
+  font-weight: 900;
+  color: var(--text-main);
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.section-title span.tag {
+  background-color: var(--accent-yellow);
+  border: 2px solid var(--border-brown);
+  border-radius: 8px;
+  padding: 2px 10px;
+  font-size: 14px;
+  font-weight: 900;
+}
+
+/* 2. 教學影片＋互動簡報 */
+.media-section { margin-bottom: 40px; }
+.microwave-frame {
+  background-color: var(--card-bg);
+  border: 3px solid var(--border-brown);
+  border-radius: 22px;
+  padding: 20px;
+  box-shadow: var(--shadow-lg);
+  display: grid;
+  grid-template-columns: 1fr 140px;
+  gap: 18px;
+  align-items: stretch;
+  margin-bottom: 18px;
+}
+.video-box {
+  background-color: #F4E6CE;
+  border: 2.5px solid var(--border-brown);
+  border-radius: 14px;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  padding: 0;
+}
+.video-box iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none; }
+.yt-cover {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  cursor: pointer;
+  background: linear-gradient(135deg, #F4E6CE 0%, #FFE4BD 100%);
+  color: var(--text-main);
+  font: 900 18px "Chiron GoRound TC", "Noto Sans TC", sans-serif;
+}
+.microwave-panel {
+  background-color: var(--soft-beige);
+  border: 2.5px solid var(--border-brown);
+  border-radius: 14px;
+  padding: 16px 10px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+}
+.led-display {
+  background-color: #4A5D4E;
+  color: #D8F3DC;
+  font-size: 20px;
+  font-weight: 900;
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 2px solid var(--border-brown);
+  width: 100%;
+  text-align: center;
+}
+.dial {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background-color: var(--accent-yellow);
+  border: 3px solid var(--border-brown);
+  position: relative;
+}
+.dial::after {
+  content: "";
+  position: absolute;
+  width: 4px;
+  height: 18px;
+  background-color: var(--border-brown);
+  top: 6px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-radius: 2px;
+}
+.panel-note { font-size: 13px; font-weight: 700; text-align: center; color: #6B5648; }
+
+/* Canva 簡報卡片 */
+.slides-card {
+  background-color: var(--card-bg);
+  border: 3px solid var(--border-brown);
+  border-radius: 22px;
+  padding: 20px;
+  box-shadow: var(--shadow-lg);
+}
+.lazy-cover {
+  width: 100%;
+  min-height: 220px;
+  background: linear-gradient(135deg, #F7EFE0 0%, #FFE4BD 100%);
+  border: 2.5px solid var(--border-brown);
+  border-radius: 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 26px 20px;
+  cursor: pointer;
+}
+.slides-iframe-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 2.5px solid var(--border-brown);
+  border-radius: 14px;
+  overflow: hidden;
+}
+.slides-iframe-wrap iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none; }
+.cover-icon { font-size: 44px; margin-bottom: 8px; }
+.cover-title { font-size: 20px; font-weight: 900; margin-bottom: 6px; }
+.cover-desc { font-size: 15px; font-weight: 500; color: var(--text-sub); max-width: 540px; margin-bottom: 16px; }
+.load-slide-btn, .open-game-btn {
+  background-color: var(--accent-green);
+  color: #FFFDF9;
+  border: 2.5px solid var(--border-brown);
+  border-radius: 12px;
+  padding: 12px 24px;
+  font-size: 16px;
+  font-weight: 900;
+  cursor: pointer;
+  box-shadow: 4px 4px 0px var(--border-brown);
+}
+.open-game-btn { background-color: var(--accent-red); }
+
+/* 3. 安全核心知識卡 */
+.concept-section { margin-bottom: 40px; }
+.concept-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin-bottom: 20px; }
+.concept-card {
+  background-color: var(--card-bg);
+  border: 2.5px solid var(--border-brown);
+  border-radius: 18px;
+  padding: 20px;
+  box-shadow: 4px 4px 0px var(--border-brown);
+}
+.concept-card h3 { font-size: 19px; font-weight: 900; color: var(--accent-red); margin-bottom: 8px; }
+.concept-card.myth h3 { color: #2B8A3E; }
+.concept-card p { font-size: 15px; font-weight: 500; }
+
+/* 4. 《瘋狂微波爐：極限爆破接接樂》 */
+.game-section { margin-bottom: 40px; }
+.game-box {
+  background: linear-gradient(180deg, #FFFDF9 0%, #FFF6E5 100%);
+  border: 3px solid var(--border-brown);
+  border-radius: 22px;
+  padding: 22px;
+  box-shadow: var(--shadow-lg);
+}
+.briefing-panel {
+  background-color: var(--card-bg);
+  border: 2.5px solid var(--border-brown);
+  border-radius: 16px;
+  padding: 22px 20px;
+  text-align: center;
+}
+.briefing-title { font-size: 21px; font-weight: 900; color: var(--text-main); margin-bottom: 6px; }
+.briefing-sub { font-size: 15px; font-weight: 500; color: var(--text-sub); margin-bottom: 16px; }
+.briefing-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; text-align: left; margin-bottom: 20px; }
+.briefing-col { border: 2.5px solid var(--border-brown); border-radius: 14px; padding: 14px 16px; }
+.briefing-col.catch-col { background-color: #FFE3E3; }
+.briefing-col.avoid-col { background-color: #D8F3DC; }
+.briefing-col h4 { font-size: 16.5px; font-weight: 900; margin-bottom: 8px; }
+.briefing-col.catch-col h4 { color: var(--accent-red); }
+.briefing-col.avoid-col h4 { color: #1B4332; }
+.chip-list { display: flex; flex-wrap: wrap; gap: 6px; }
+.item-chip {
+  background-color: var(--card-bg);
+  border: 1.5px solid var(--border-brown);
+  border-radius: 8px;
+  padding: 3px 9px;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--text-main);
+}
+.arcade-hud { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 12px; }
+.hud-pill {
+  background-color: var(--card-bg);
+  border: 2.5px solid var(--border-brown);
+  border-radius: 999px;
+  padding: 5px 14px;
+  font-size: 15px;
+  font-weight: 900;
+}
+.hud-pill.timer { background-color: #FFE3E3; color: var(--accent-red); }
+.hud-pill.combo { background-color: #D8F3DC; color: #1B4332; }
+.hud-pill.score { background-color: var(--soft-peach); color: var(--accent-orange); }
+.live-feed {
+  background-color: #2B303A;
+  color: #FFD43B;
+  border: 2.5px solid var(--border-brown);
+  border-radius: 12px;
+  padding: 8px 14px;
+  font-size: 14.5px;
+  font-weight: 800;
+  text-align: center;
+  margin-bottom: 12px;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.arcade-stage {
+  position: relative;
+  width: 100%;
+  height: 390px;
+  background: radial-gradient(circle at top, #3B4252 0%, #232730 100%);
+  border: 3px solid var(--border-brown);
+  border-radius: 18px;
+  overflow: hidden;
+  touch-action: none;
+  user-select: none;
+  cursor: ew-resize;
+}
+.arcade-stage.shake { animation: boomShake 0.25s ease; }
+@keyframes boomShake {
+  0% { transform: translate(0, 0); }
+  25% { transform: translate(-8px, 5px); }
+  50% { transform: translate(8px, -5px); }
+  75% { transform: translate(-5px, -3px); }
+  100% { transform: translate(0, 0); }
+}
+.falling-item { position: absolute; width: 82px; text-align: center; transform: translateX(-50%); pointer-events: none; }
+.falling-emoji { font-size: 36px; line-height: 1.1; }
+.falling-tag {
+  display: inline-block;
+  background-color: rgba(255, 253, 249, 0.94);
+  color: var(--text-main);
+  font-size: 11.5px;
+  font-weight: 900;
+  padding: 1px 6px;
+  border-radius: 6px;
+  border: 1.5px solid var(--border-brown);
+  white-space: nowrap;
+}
+.player-oven {
+  position: absolute;
+  bottom: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 108px;
+  height: 66px;
+  background-color: var(--card-bg);
+  border: 3px solid var(--border-brown);
+  border-radius: 14px;
+  box-shadow: 0 5px 0 var(--border-brown);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 8px;
+  pointer-events: none;
+}
+.oven-window {
+  width: 66px;
+  height: 48px;
+  background-color: #495057;
+  border: 2px solid var(--border-brown);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  transition: background-color 0.15s ease;
+}
+.oven-window.boom-flash { background-color: #FF922B; }
+.oven-window.safe-flash { background-color: #51CF66; }
+.oven-side { display: flex; flex-direction: column; align-items: center; gap: 5px; }
+.oven-mini-led { width: 22px; height: 12px; background-color: var(--accent-red); border-radius: 3px; }
+.oven-mini-dial { width: 18px; height: 18px; border-radius: 50%; background-color: var(--accent-yellow); border: 2px solid var(--border-brown); }
+.float-pop {
+  position: absolute;
+  bottom: 88px;
+  transform: translateX(-50%);
+  font-family: "Chiron GoRound TC", sans-serif;
+  font-size: 19px;
+  font-weight: 900;
+  pointer-events: none;
+  animation: popUpFade 0.65s ease-out forwards;
+  text-shadow: 1px 1px 0 #4A3B32, -1px -1px 0 #4A3B32, 1px -1px 0 #4A3B32, -1px 1px 0 #4A3B32;
+  white-space: nowrap;
+}
+@keyframes popUpFade {
+  0% { opacity: 1; transform: translate(-50%, 0) scale(0.9); }
+  100% { opacity: 0; transform: translate(-50%, -36px) scale(1.15); }
+}
+.arcade-hint { text-align: center; font-size: 13.5px; font-weight: 700; color: #6B5648; margin-top: 10px; }
+.closing-card {
+  background: linear-gradient(135deg, #2B303A 0%, #3E4552 100%);
+  color: #FFFDF9;
+  border: 3px solid var(--border-brown);
+  border-radius: 18px;
+  padding: 26px 20px;
+  text-align: center;
+}
+.closing-sign {
+  display: inline-block;
+  background-color: #FF6B6B;
+  color: #FFFDF9;
+  border: 2px solid #FFFDF9;
+  border-radius: 10px;
+  padding: 4px 16px;
+  font-size: 14px;
+  font-weight: 900;
+  margin-bottom: 10px;
+}
+.closing-card h3 { font-size: 26px; font-weight: 900; color: #FFD43B; margin-bottom: 8px; }
+.closing-card p { font-size: 15px; color: #E9ECEF; max-width: 580px; margin: 0 auto 16px; }
+.recap-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; max-width: 640px; margin: 0 auto 18px; text-align: left; }
+.boom-recap {
+  background-color: rgba(255, 255, 255, 0.08);
+  border: 1.5px solid rgba(255, 255, 255, 0.25);
+  border-radius: 12px;
+  padding: 12px 14px;
+  font-size: 13.5px;
+  line-height: 1.6;
+}
+.boom-recap.red-list { border-color: #FF8787; color: #FFE3E3; }
+.boom-recap.yellow-list { border-color: #FFE066; color: #FFF3BF; }
+
+/* 5. 安全快篩診斷工具 */
+.guide-section { margin-bottom: 24px; }
+.guide-box {
+  background-color: var(--card-bg);
+  border: 3px solid var(--border-brown);
+  border-radius: 22px;
+  padding: 24px;
+  box-shadow: var(--shadow-lg);
+}
+.checker-panel {
+  background-color: var(--soft-beige);
+  border: 2.5px solid var(--border-brown);
+  border-radius: 16px;
+  padding: 18px;
+  margin-bottom: 22px;
+}
+.checker-title { font-size: 17px; font-weight: 900; margin-bottom: 12px; color: var(--text-main); }
+.dropdown-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; margin-bottom: 14px; }
+.select-group label { display: block; font-size: 13.5px; font-weight: 800; color: var(--text-sub); margin-bottom: 5px; }
+.select-group select {
+  width: 100%;
+  padding: 10px 12px;
+  border: 2.5px solid var(--border-brown);
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 800;
+  background-color: var(--card-bg);
+  color: var(--text-main);
+  cursor: pointer;
+}
+.verdict-card { border: 2.5px solid var(--border-brown); border-radius: 14px; padding: 14px 16px; background-color: var(--card-bg); }
+.verdict-card.safe { background-color: #D8F3DC; border-color: #2B8A3E; }
+.verdict-card.warn { background-color: #FFF3BF; border-color: #E67700; }
+.verdict-card.danger { background-color: #FFE3E3; border-color: var(--accent-red); }
+.verdict-banner { font-size: 18px; font-weight: 900; margin-bottom: 4px; }
+.verdict-detail { font-size: 14.5px; font-weight: 500; line-height: 1.65; }
+.search-divider { border-top: 2px dashed #D6C3A5; padding-top: 18px; margin-top: 6px; }
+.search-bar-wrap { position: relative; margin-bottom: 14px; }
+.search-input {
+  width: 100%;
+  padding: 11px 16px;
+  border: 2.5px solid var(--border-brown);
+  border-radius: 12px;
+  font-size: 15.5px;
+  font-weight: 700;
+  background-color: var(--bg-cream);
+  color: var(--text-main);
+}
+.search-input:focus { outline: none; background-color: var(--card-bg); border-color: var(--accent-orange); }
+.safety-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+.safety-item { border: 2px solid var(--border-brown); border-radius: 14px; padding: 14px 16px; background-color: var(--card-bg); }
+.safety-badge {
+  display: inline-block;
+  font-size: 12.5px;
+  font-weight: 900;
+  padding: 2px 10px;
+  border-radius: 999px;
+  border: 1.5px solid var(--border-brown);
+  margin-bottom: 6px;
+}
+.safety-badge.ok { background-color: #D8F3DC; color: #1B4332; }
+.safety-badge.caution { background-color: #FFF3BF; color: #663C00; }
+.safety-badge.no { background-color: #FFE3E3; color: #780000; }
+.safety-item h4 { font-size: 17px; font-weight: 900; margin-bottom: 4px; }
+.safety-item p { font-size: 14px; font-weight: 500; color: var(--text-sub); }
+
+@media (max-width: 720px) {
+  .microwave-frame, .recap-grid, .briefing-grid { grid-template-columns: 1fr; }
+  .microwave-panel { flex-direction: row; padding: 12px; }
+  .led-display { width: auto; }
+  .arcade-stage { height: 350px; }
+  .hero h1 { font-size: 25px; }
+}
